@@ -16,6 +16,8 @@ p > i divides both; it is rescued only by p = i.
 | No counterexample with j ≤ 100, for any n, without using the search | The complete Luca–Najman list of x with x² − 1 97-smooth | `smooth_analyze.py`, `smooth_bound_note.md` |
 | Near-misses: below 10^12 only the nine already known, all below 10^7. Among n = 2^k (k ≤ 62) and 3^m + 1 (m ≤ 39), one more: (2^41, 2, 285,920,731,515) | Search, plus a separate check of those two families | `results/v2_1e7.txt`, `fam2/` |
 
+**OEIS:** the near-miss values of n are now [A399402](https://oeis.org/A399402) (approved 8 Nov 2026): 10, 16, 28, 244, 512, 2048, 2188, 1594324, complete below 10^12, with a(9) ≤ 2^41.
+
 The previous published search covered n < 10^7 ([Cong Lu](https://github.com/conglu1997/erdos_699_rust)). Our run
 below 10^7 reproduces his nine near-misses exactly.
 
