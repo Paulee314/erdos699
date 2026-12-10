@@ -1,0 +1,2 @@
+blocks=1000000 checked=928612031758 candidates=930995914706762 fallback=111803133 near_misses=0 torn_lines=0
+COVERAGE_OK

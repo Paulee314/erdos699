@@ -1,0 +1,3 @@
+blocks=199024 checked=184994596895 candidates=216673843339527 fallback=18969197 near_misses=1 torn_lines=0
+near-miss block: 2199023000000 2199024000000 (1)
+COVERAGE_OK

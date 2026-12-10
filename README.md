@@ -1,4 +1,4 @@
-# Erdős Problem #699: no counterexample below 10^12, and none with j ≤ 10^9
+# Erdős Problem #699: no counterexample below 2.2 × 10^12, and none with j ≤ 10^9
 
 [Erdős Problem #699](https://www.erdosproblems.com/699) (Erdős and Szekeres) asks:
 for every 1 ≤ i < j ≤ n/2, is there a prime p ≥ i that divides both C(n, i) and C(n, j)?
@@ -10,20 +10,20 @@ p > i divides both; it is rescued only by p = i.
 
 | Result | How | Where |
 | --- | --- | --- |
-| No counterexample with n < 10^12 (all i, j) | Exhaustive search | `w699_v3.c`, `results/` |
+| No counterexample with n < 2,199,024,000,000, just past 2^41 (all i, j) | Exhaustive search | `w699_v3.c`, `results/` |
 | Any counterexample has n ≤ j² | Short lemma, below | below |
 | No counterexample with j ≤ 10^9, for any n | The lemma, the search, and an exact enumeration above 10^12 | `smooth2/` |
 | No counterexample with j ≤ 100, for any n, without using the search | The complete Luca–Najman list of x with x² − 1 97-smooth | `smooth_analyze.py`, `smooth_bound_note.md` |
-| Near-misses: below 10^12 only the nine already known, all below 10^7. Among n = 2^k (k ≤ 62) and 3^m + 1 (m ≤ 39), one more: (2^41, 2, 285,920,731,515) | Search, plus a separate check of those two families | `results/v2_1e7.txt`, `fam2/` |
+| Near-misses: below 2,199,024,000,000 only the nine already known (all below 10^7) and (2^41, 2, 285,920,731,515). Among n = 2^k (k ≤ 62) and 3^m + 1 (m ≤ 39) there is no other | Search, plus a separate check of those two families | `results/v2_1e7.txt`, `results/out_2e12_2p41/`, `fam2/` |
 
-**OEIS:** the near-miss values of n are now [A399402](https://oeis.org/A399402) (approved 8 Nov 2026): 10, 16, 28, 244, 512, 2048, 2188, 1594324, complete below 10^12, with a(9) ≤ 2^41.
+**OEIS:** the near-miss values of n are now [A399402](https://oeis.org/A399402) (approved 8 Nov 2026): 10, 16, 28, 244, 512, 2048, 2188, 1594324. The search is complete below 2,199,024,000,000, so a(9) = 2^41 = 2,199,023,255,552 (OEIS update pending).
 
 The previous published search covered n < 10^7 ([Cong Lu](https://github.com/conglu1997/erdos_699_rust)). Our run
 below 10^7 reproduces his nine near-misses exactly.
 
 **Status:** reviewed only by AI reviewers so far (see "Credits"). No human mathematician has checked these results.
 
-## The search, n < 10^12
+## The search, n < 2.2 × 10^12
 
 `w699_v3.c` tests every n in a range, every i from 2 up to the prime gap below n, and every j ≤ n/2 that the
 shortcuts below allow. Every surviving candidate (n, i, j) is tested exactly. The case i = 1 needs no search:
@@ -64,10 +64,18 @@ Output: `S n i j …` for each near-miss (marked `COUNTEREXAMPLE_TO_OFFICIAL_STA
 | 4 to 10^7 | `w699_v2` (and `w699_v1`) | `results/v2_1e7.txt`, `results/v1_1e7.txt` | none (0.6 s run) |
 | 10^7 to 1.27 × 10^11 | `w699_v2`, then re-run with `w699_v3` | `results/run_1e7_1e12.txt`, `results/run_v3_backfill.txt` | `results/cert_v3_backfill.txt`: 126,990 blocks |
 | 1.27 × 10^11 to 10^12 | `w699_v3` | `results/run_v3_main.txt` | `results/cert_v3.txt`: 873,000 blocks |
+| 10^12 to 2 × 10^12 | `w699_v3` via `run_range.sh` | `results/out_1e12_2e12/run_*.txt` | `results/out_1e12_2e12/cert_*.txt.gz`: 1,000,000 blocks |
+| 2 × 10^12 to 2,199,024,000,000 | `w699_v3` via `run_range.sh` | `results/out_2e12_2p41/run_*.txt` | `results/out_2e12_2p41/cert_*.txt.gz`: 199,024 blocks |
 
 The 10^7 to 10^12 runs used 28 threads on a Mac Studio, Oct 24 to Oct 26, 2026. `run_v3.sh` is the exact command
-used for the last two rows. `failures` counts near-misses: the run below 10^7 reports the nine known ones, and every
-run above 10^7 ends with `failures=0`.
+used for the 10^7 to 10^12 rows. `failures` counts near-misses: the run below 10^7 reports the nine known ones, every
+run from 10^7 to 2 × 10^12 ends with `failures=0`, and the last run ends with `failures=1`, the near-miss
+(2^41, 2, 285,920,731,515).
+
+The runs from 10^12 used 24 threads on the same Mac Studio, Dec 3 to Dec 8, 2026, with the unchanged `w699_v3`.
+`run_range.sh` drives them: it asks `cover_check.py` which 10^6 blocks are missing, searches only those, and stops
+when every block is present. Each `COVERAGE.txt` is `cover_check.py`'s final output for its range. The two new
+checkpoint files are gzipped; run `gunzip -k` before using them.
 
 ### Checkpoints: re-check any block yourself
 
@@ -160,6 +168,7 @@ and neither prime divides C(2^41, 285,920,731,515). `fam2/README.txt` describes 
 | `w699_v2.c`, `w699_v1.c` | Earlier versions used for 10^7 to 1.28 × 10^11 and for cross-checks |
 | `brute699.c` | Brute-force reference with no shortcuts |
 | `run_v3.sh`, `check_v3.sh`, `build_check.sh`, `top_checks.sh` | Exact commands used for the runs and checks |
+| `run_range.sh`, `cover_check.py` | Resumable driver and block-coverage check used from 10^12 |
 | `results/` | Run logs, checkpoint files, cross-check outputs |
 | `smooth2/` | `push_j.py` (j ≤ 10^9), its logs and tests; independent j ≤ 100 checks |
 | `smooth_analyze.py`, `smooth_bound_note.md` | The j ≤ 100 argument via Luca–Najman |
@@ -168,7 +177,7 @@ and neither prime divides C(2^41, 285,920,731,515). `fam2/README.txt` describes 
 ## Credits
 
 The search programs, the arguments, the runs and this write-up were produced by Claude (Anthropic's AI model) at
-Paul Lee's direction in October 2026. Argon (Google's Gemini) reviewed the search method and code and the n ≤ j²
+Paul Lee's direction in October 2026, and extended to 2.2 × 10^12 in December 2026. Argon (Google's Gemini) reviewed the search method and code and the n ≤ j²
 argument and found no errors. Muse, a separate AI reviewer, re-derived the j ≤ 100 result with its own code. No human
 mathematician has checked the work yet; corrections are welcome as GitHub issues.
 
