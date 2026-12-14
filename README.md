@@ -1,4 +1,4 @@
-# Erdős Problem #699: no counterexample below 2.2 × 10^12, and none with j ≤ 2 × 10^9
+# Erdős Problem #699: no counterexample below 2.2 × 10^12, and none with j ≤ 4 × 10^9
 
 [Erdős Problem #699](https://www.erdosproblems.com/699) (Erdős and Szekeres) asks:
 for every 1 ≤ i < j ≤ n/2, is there a prime p ≥ i that divides both C(n, i) and C(n, j)?
@@ -12,7 +12,7 @@ p > i divides both; it is rescued only by p = i.
 | --- | --- | --- |
 | No counterexample with n < 2,199,024,000,000, just past 2^41 (all i, j) | Exhaustive search | `w699_v3.c`, `results/` |
 | Any counterexample has n ≤ j² | Short lemma, below | below |
-| No counterexample with j ≤ 2 × 10^9, for any n | The lemma, the search, and an exact enumeration above 2.2 × 10^12 | `smooth2/` |
+| No counterexample with j ≤ 4 × 10^9, for any n | The lemma, the search, and an exact enumeration above 2.2 × 10^12 | `smooth2/` |
 | No counterexample with j ≤ 100, for any n, without using the search | The complete Luca–Najman list of x with x² − 1 97-smooth | `smooth_analyze.py`, `smooth_bound_note.md` |
 | Near-misses: below 2,199,024,000,000 only the nine already known (all below 10^7) and (2^41, 2, 285,920,731,515). Among n = 2^k (k ≤ 62) and 3^m + 1 (m ≤ 39) there is no other | Search, plus a separate check of those two families | `results/v2_1e7.txt`, `results/out_2e12_2p41/`, `fam2/` |
 
@@ -125,7 +125,7 @@ This follows in a few lines from the Erdős–Szekeres identity, so it may well 
 identity. `smooth2/lemma_check.py` checks it numerically, including on every known near-miss
 (`smooth2/lemma_check.out`).
 
-## j ≤ 2 × 10^9 for every n (`smooth2/push_j.py`)
+## j ≤ 4 × 10^9 for every n (`smooth2/push_j.py`)
 
 By the lemma, a counterexample with j ≤ J has n ≤ X_i := J^(i/(i − k)), where k = π(i − 1). With every n < 10^12
 already searched, only n ≥ 10^12 remain. For those, the small-prime part of C(n, i) must be at least (n/J)^i.
@@ -144,6 +144,11 @@ Run on Dec 13, 2026 from the search to 2,199,024,000,000 with J = 2 × 10^9 (`pu
 Legendre's formula) found exactly the same survivors, and each survivor was also ruled out without `push_j.py`'s
 j-test: by the search, by the i = 3 bound n < 2 + 2.621 j^(4/3) (machine-checked in
 [Paulee314/erdos699-lean](https://github.com/Paulee314/erdos699-lean)), or by an independent full search over j.
+
+Run on Dec 13, 2026 with J = 4 × 10^9 (`push_2p41_4e9.log`, 91 minutes on the Mac Studio): 404.6 million candidate n
+for i = 3 to 204, 12,238 passed the exact size test (11,988 with i = 3, 249 with i = 4, 1 with i = 5), none gives
+a counterexample. The same independent checks were repeated: identical survivor sets from the separate
+enumerator, and every survivor ruled out by the i = 3 bound (203) or an independent full search over j (12,035).
 `test_push.py` checks the residue-class step and compares the survivors with brute force on small ranges
 (`test_push.out`). In "strict" mode the same code rediscovers the known near-misses.
 
@@ -177,7 +182,7 @@ and neither prime divides C(2^41, 285,920,731,515). `fam2/README.txt` describes 
 | `run_v3.sh`, `check_v3.sh`, `build_check.sh`, `top_checks.sh` | Exact commands used for the runs and checks |
 | `run_range.sh`, `cover_check.py` | Resumable driver and block-coverage check used from 10^12 |
 | `results/` | Run logs, checkpoint files, cross-check outputs |
-| `smooth2/` | `push_j.py` (j ≤ 2 × 10^9), its logs and tests; independent j ≤ 100 checks |
+| `smooth2/` | `push_j.py` (j ≤ 4 × 10^9), its logs and tests; independent j ≤ 100 checks |
 | `smooth_analyze.py`, `smooth_bound_note.md` | The j ≤ 100 argument via Luca–Najman |
 | `fam2/` | The 2^k and 3^m + 1 family check |
 
