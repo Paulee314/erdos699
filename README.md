@@ -50,19 +50,30 @@ as reported by their authors; we have not checked them, and as far as we know no
   ruling out n ≤ 2^64 at i = 3 and n ≤ 2^1024 at i = 4 and 5; an effective finiteness theorem for all i using an
   effective abc theorem as input.
 
+* **Edwin Jongsma**, Palomar entry
+  [PALOMAR-2026-12-14-000063](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000063&version=1)
+  (registered December 14, 2026, Lean with Mathlib): fifteen partial results, including i ≤ 2, the case j² < n,
+  the central boundary 2j ≤ n ≤ 2j + 1, near-central and Farey-neighbourhood regimes for i ≥ 24, "sub-power"
+  regimes for large i (for example j^b ≤ n^(b − 1) when i ≥ 2^(6b)), regimes conditional on prime-number-theorem
+  bounds, and, for i = 3, eliminations of every n not divisible by 32 and of further classes, with the remaining
+  case reduced to a Diophantine equation.
+
 **How this repository relates.**
 
 * The search here covers every i, but only n < 2.2 × 10^12. For i = 3, 4 and 5 the searches above go much further.
   For i = 6 and 8, the search here and the j ≤ 4 × 10^9 result below are, as far as we know, the only ones of their
   kind.
-* The lemma n ≤ j² follows in a few lines from the Erdős–Szekeres identity (see below). Combined with the
+* The lemma n ≤ j² follows in a few lines from the Erdős–Szekeres identity (see below). Its Lean proof was
+  registered on Palomar on October 27, 2026 (PALOMAR-2026-10-27-000020); the Jongsma entry above also covers the
+  case j² < n. Combined with the
   zpx320 certificates, if those are correct, it rules out i = 4 and 5 for every j ≤ 2^512.
 * The i = 3 bound n < 2 + 2.621 j^(4/3), machine-checked in Lean in
   [Paulee314/erdos699-lean](https://github.com/Paulee314/erdos699-lean), bounds n in terms of j. Its first steps
   (4 | n, j ≠ n/2, and n with its factors of 2 and a single factor of 3 removed dividing j) are the same as in the Plasma AI and zpx320 work; we did not
-  find a bound of n in terms of j for i = 3 stated in the sources above.
+  find a bound of n in terms of j for i = 3 stated in the sources above (the Jongsma entry's i = 3 results are
+  divisibility eliminations, not a bound in terms of j).
 * The reduction for i ≥ 4 in erdos699-lean (no counterexample with j ≤ J once 7π(i − 1) ≤ 2i, given the search)
-  is weaker than the Plasma AI and van Doorn–Rocca results for large i. Its value is that it is machine-checked.
+  is weaker than the Plasma AI, van Doorn–Rocca and Jongsma results for large i. Its value is that it is machine-checked.
 
 We found this work after our December runs, while preparing an archive of this repository. Corrections and
 pointers to anything we missed are welcome as GitHub issues.
