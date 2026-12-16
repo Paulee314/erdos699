@@ -18,10 +18,48 @@ p > i divides both; it is rescued only by p = i.
 
 **OEIS:** the near-miss values of n are now [A399402](https://oeis.org/A399402) (approved 8 Nov 2026): 10, 16, 28, 244, 512, 2048, 2188, 1594324. The search is complete below 2,199,024,000,000, so a(9) = 2^41 = 2,199,023,255,552 (OEIS update pending).
 
-The previous published search covered n < 10^7 ([Cong Lu](https://github.com/conglu1997/erdos_699_rust)). Our run
-below 10^7 reproduces his nine near-misses exactly.
+Before this work, the published search over all i covered n < 10^7 ([Cong Lu](https://github.com/conglu1997/erdos_699_rust)),
+and later [10^7, 10^8) (the [Erdős Frontier Atlas](https://github.com/techno-optimist/erdos-frontier-atlas/blob/main/book/BOOK.md)).
+Our run below 10^7 reproduces Cong Lu's nine near-misses exactly. Others have since searched much further for
+single values of i; see "Related work".
 
 **Status:** reviewed only by AI reviewers so far (see "Credits"). No human mathematician has checked these results.
+
+## Related work
+
+Several other groups have worked on #699 in 2026, mostly in parallel with this project. Their results below are
+as reported by their authors; we have not checked them, and as far as we know none has had a human peer review.
+
+* **Liam Price** (credited on the [Erdős Problems forum](https://www.erdosproblems.com/forum/thread/699/proof-claims)):
+  restricted configurations, including j ≤ 3i/2 ([manuscript](https://www.overleaf.com/read/fptssppkmgpr)).
+* **Wouter van Doorn and Stefano Rocca**, unpublished 2026 manuscripts: finiteness for each fixed i ≥ 4, and an
+  exclusion of all large i (i ≥ 906 in the version cited below, later i ≥ 1476 in other drafts)
+  ([catalogue](https://erdosproblems.ai/wiki/research/leads/binomial_common_prime_indices)).
+* **Plasma AI** ([erdosproblems.ai wiki](https://erdosproblems.ai/wiki/research/erdos_699/proofs/details/cutoff_and_cubic),
+  October 2026): no counterexample with i = 7 or any i ≥ 9 (with a computer-assisted step for i = 29 and
+  35 ≤ i ≤ 905); for i = 3, any counterexample has n = 2^h·u with u odd, 4 | n, 3u³ < 2^h and j < n/2, and a
+  search finds none with n ≤ 10^19. For i = 4, 5, 6 and 8 no bound on n is given there.
+* **zpx320/erdos-699** ([GitHub](https://github.com/zpx320/erdos-699), from December 8, 2026): for i = 3, the number
+  of counterexamples with n ≤ X is O(X^(15/79 + ε)) and a bound on n via an effective abc theorem; certificates
+  ruling out n ≤ 2^64 at i = 3 and n ≤ 2^1024 at i = 4 and 5; an effective finiteness theorem for all i using an
+  effective abc theorem as input.
+
+**How this repository relates.**
+
+* The search here covers every i, but only n < 2.2 × 10^12. For i = 3, 4 and 5 the searches above go much further.
+  For i = 6 and 8, the search here and the j ≤ 4 × 10^9 result below are, as far as we know, the only ones of their
+  kind.
+* The lemma n ≤ j² follows in a few lines from the Erdős–Szekeres identity (see below). Combined with the
+  zpx320 certificates, if those are correct, it rules out i = 4 and 5 for every j ≤ 2^512.
+* The i = 3 bound n < 2 + 2.621 j^(4/3), machine-checked in Lean in
+  [Paulee314/erdos699-lean](https://github.com/Paulee314/erdos699-lean), bounds n in terms of j. Its first steps
+  (4 | n, j ≠ n/2, and n with its factors of 2 and a single factor of 3 removed dividing j) are the same as in the Plasma AI and zpx320 work; we did not
+  find a bound of n in terms of j for i = 3 stated in the sources above.
+* The reduction for i ≥ 4 in erdos699-lean (no counterexample with j ≤ J once 7π(i − 1) ≤ 2i, given the search)
+  is weaker than the Plasma AI and van Doorn–Rocca results for large i. Its value is that it is machine-checked.
+
+We found this work after our December runs, while preparing an archive of this repository. Corrections and
+pointers to anything we missed are welcome as GitHub issues.
 
 ## The search, n < 2.2 × 10^12
 
