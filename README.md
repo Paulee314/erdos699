@@ -1,5 +1,11 @@
 # Erdős Problem #699: no counterexample below 2.2 × 10^12, and none with j ≤ 4 × 10^9
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25306666.svg)](https://doi.org/10.5281/zenodo.25306666)
+
+**Cite as:** Paul J. Lee, *Erdős Problem #699: no counterexample below 2.2 × 10^12, and none with j ≤ 4 × 10^9*,
+Zenodo, 2026, [doi:10.5281/zenodo.25306666](https://doi.org/10.5281/zenodo.25306666) (all versions; v1.0.0 is
+[doi:10.5281/zenodo.25306667](https://doi.org/10.5281/zenodo.25306667)).
+
 [Erdős Problem #699](https://www.erdosproblems.com/699) (Erdős and Szekeres) asks:
 for every 1 ≤ i < j ≤ n/2, is there a prime p ≥ i that divides both C(n, i) and C(n, j)?
 
